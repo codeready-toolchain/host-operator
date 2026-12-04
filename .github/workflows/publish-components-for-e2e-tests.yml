@@ -72,7 +72,7 @@ jobs:
 
     # Execute composite action using values from PR event.
     # Temporary, until toolchain-cicd pull request 192 is on master.
-    # Developer Sandbox Dashboard will be published too in this action
+    # The build records images. The push workflow sends them to Quay.
     - name: Publish current operator bundles & dashboard image based on PR event
       uses: fbm3307/toolchain-cicd/publish-operators-for-e2e-tests@fix/split-e2e-image-push
       if: ${{ github.event_name == 'pull_request' }}
@@ -85,8 +85,8 @@ jobs:
         gh-head-ref: ${{ github.event.pull_request.head.ref }}
         cicd-scripts: fbm3307/toolchain-cicd/fix/split-e2e-image-push
 
-    # Execute composite action using values from PR event
-    # Developer Sandbox Dashboard will be published too in this action
+    # Execute composite action using values from a comment.
+    # The build records images. The push workflow sends them to Quay.
     - name: Publish current operator bundles & dashboard image based on comment event
       uses: fbm3307/toolchain-cicd/publish-operators-for-e2e-tests@fix/split-e2e-image-push
       if: ${{ github.event_name == 'issue_comment' }}
