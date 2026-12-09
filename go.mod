@@ -6,8 +6,8 @@ toolchain go1.27.5
 
 require (
 	cloud.google.com/go/recaptchaenterprise/v2 v2.13.0
-	github.com/codeready-toolchain/api v0.0.0-20261124082612-04e0e4655cee
-	github.com/codeready-toolchain/toolchain-common v0.0.0-20261124090041-0bbe82c4969f
+	github.com/codeready-toolchain/api v0.0.0-20261209080720-f53af52b6da4
+	github.com/codeready-toolchain/toolchain-common v0.0.0-20261209081326-ea9cfad74957
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/go-logr/logr v1.4.4
 	github.com/gofrs/uuid v4.4.0+incompatible
