@@ -7,9 +7,6 @@ on:
 
 env:
   GOPATH: /tmp/go
-  # Temporary, until the e2e image-push branch is on master.
-  E2E_REPO_REMOTE: https://github.com/fbm3307/toolchain-e2e.git
-  E2E_REPO_REF: fix/split-e2e-image-push
 
 jobs:
   binary:
@@ -70,11 +67,9 @@ jobs:
     - name: Prepare tools
       uses: codeready-toolchain/toolchain-cicd/prepare-tools-action@master
 
-    # Execute composite action using values from PR event.
-    # Temporary, until toolchain-cicd pull request 192 is on master.
     # The build records images. The push workflow sends them to Quay.
     - name: Publish current operator bundles & dashboard image based on PR event
-      uses: fbm3307/toolchain-cicd/publish-operators-for-e2e-tests@fix/split-e2e-image-push
+      uses: codeready-toolchain/toolchain-cicd/publish-operators-for-e2e-tests@master
       if: ${{ github.event_name == 'pull_request' }}
       with:
         build-only: "true"
@@ -83,12 +78,11 @@ jobs:
         pr-number: ${{ github.event.pull_request.number }}
         author: ${{ github.event.pull_request.head.user.login }}
         gh-head-ref: ${{ github.event.pull_request.head.ref }}
-        cicd-scripts: fbm3307/toolchain-cicd/fix/split-e2e-image-push
 
     # Execute composite action using values from a comment.
     # The build records images. The push workflow sends them to Quay.
     - name: Publish current operator bundles & dashboard image based on comment event
-      uses: fbm3307/toolchain-cicd/publish-operators-for-e2e-tests@fix/split-e2e-image-push
+      uses: codeready-toolchain/toolchain-cicd/publish-operators-for-e2e-tests@master
       if: ${{ github.event_name == 'issue_comment' }}
       with:
         build-only: "true"
@@ -97,7 +91,6 @@ jobs:
         pr-number: ${{ fromJson(steps.request.outputs.data).number }}
         author: ${{ fromJson(steps.request.outputs.data).head.user.login }}
         gh-head-ref: ${{ fromJson(steps.request.outputs.data).head.ref }}
-        cicd-scripts: fbm3307/toolchain-cicd/fix/split-e2e-image-push
 
     - name: Upload e2e image archive
       uses: actions/upload-artifact@v7

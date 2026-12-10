@@ -95,11 +95,6 @@ ifeq ($(E2E_REPO_PATH),"")
 	rm -rf ${E2E_REPO_PATH}
 	# clone
 	git clone https://github.com/codeready-toolchain/toolchain-e2e.git ${E2E_REPO_PATH}
-    ifneq ($(and $(E2E_REPO_REMOTE),$(E2E_REPO_REF)),)
-	# Temporary, until the e2e image-push branch is on master.
-	git --git-dir=${E2E_REPO_PATH}/.git --work-tree=${E2E_REPO_PATH} fetch ${E2E_REPO_REMOTE} ${E2E_REPO_REF}
-	git --git-dir=${E2E_REPO_PATH}/.git --work-tree=${E2E_REPO_PATH} checkout FETCH_HEAD
-    endif
     ifneq ($(CI),)
         ifneq ($(GITHUB_ACTIONS),)
 			$(eval BRANCH_NAME = ${GITHUB_HEAD_REF})
