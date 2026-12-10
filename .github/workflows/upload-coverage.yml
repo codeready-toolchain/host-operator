@@ -68,6 +68,10 @@ jobs:
           flags: unittests # optional
           fail_ci_if_error: true
           verbose: true
+          # File fixes are line numbers read from this checkout. The checkout
+          # is the default branch, so those numbers would not match the tested
+          # commit. Keep the coverage profile produced by that commit.
+          disable_file_fixes: true
           # The job itself runs on the default branch. Point Codecov at the
           # commit that produced this coverage report.
           override_commit: ${{ github.event.workflow_run.head_sha }}
