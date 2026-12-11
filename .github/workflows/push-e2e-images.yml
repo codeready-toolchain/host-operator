@@ -64,10 +64,9 @@ jobs:
         run-id: ${{ github.event.workflow_run.id }}
         github-token: ${{ secrets.GITHUB_TOKEN }}
 
-    # Temporary, until toolchain-cicd pull request 192 is on master.
     - name: Push e2e image archive
       id: push
-      uses: fbm3307/toolchain-cicd/push-e2e-image-archive@fix/split-e2e-image-push
+      uses: codeready-toolchain/toolchain-cicd/push-e2e-image-archive@master
       with:
         quay-token: ${{ secrets.TEST_QUAY_TOKEN }}
         archive-path: e2e-images/e2e-images.tar
