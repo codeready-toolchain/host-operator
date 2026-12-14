@@ -99,8 +99,8 @@ jobs:
         path: e2e-images/
         if-no-files-found: error
 
-    # A /test e2e run uses the workflow on master, so save the pull request
-    # commit from the GitHub API for the push job.
+    # A /retest, /test all, or /test e2e comment runs the workflow on master,
+    # so save the pull request commit from the GitHub API for the push job.
     - name: Save pull request identity for the image push
       if: ${{ github.event_name == 'issue_comment' }}
       env:
