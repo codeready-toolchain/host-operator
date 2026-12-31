@@ -27,7 +27,7 @@ jobs:
         make generate
     
     - name: Lint
-      uses: golangci/golangci-lint-action@v9
+      uses: golangci/golangci-lint-action@v10
       with:
         version: v2.15.0
         args: --config=./.golangci.yml --verbose
